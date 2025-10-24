@@ -5,9 +5,7 @@ import { useLanguage } from '../../contexts/LanguageContext';
 import { getSelectedUnit, addCoins, addStudyTime } from '../../utils/storage';
 import { units } from '../../data/units';
 
-interface ChallengePanelProps {
-  onNavigate: (tab: string) => void;
-}
+interface ChallengePanelProps {}
 
 interface ChallengeQuestion {
   id: string;
@@ -18,7 +16,7 @@ interface ChallengeQuestion {
   unitId: number;
 }
 
-export default function ChallengePanel({ onNavigate }: ChallengePanelProps) {
+export default function ChallengePanel({}: ChallengePanelProps) {
   const { t } = useLanguage();
   const [currentUnit, setCurrentUnit] = useState(getSelectedUnit());
   const [challengeStarted, setChallengeStarted] = useState(false);
@@ -31,7 +29,7 @@ export default function ChallengePanel({ onNavigate }: ChallengePanelProps) {
   const [startTime, setStartTime] = useState<number | null>(null);
 
   const unit = units.find(u => u.id === currentUnit);
-  const hasContent = unit && (unit.words?.length > 0 || unit.phrases?.length > 0 || unit.dialogues?.length > 0);
+  const hasContent = unit && ((unit.words?.length ?? 0) > 0 || (unit.phrases?.length ?? 0) > 0 || (unit.dialogues?.length ?? 0) > 0);
 
   const generateChallengeQuestions = () => {
     const questions: ChallengeQuestion[] = [];
@@ -46,7 +44,7 @@ export default function ChallengePanel({ onNavigate }: ChallengePanelProps) {
         question: `"${word.zh}" 的英文是什么？`,
         options: [
           word.en,
-          ...unit.words
+          ...(unit.words || [])
             .filter(w => w.en !== word.en)
             .sort(() => Math.random() - 0.5)
             .slice(0, 3)
@@ -66,7 +64,7 @@ export default function ChallengePanel({ onNavigate }: ChallengePanelProps) {
         question: `"${phrase.zh}" 的英文是什么？`,
         options: [
           phrase.en,
-          ...unit.phrases
+          ...(unit.phrases || [])
             .filter(p => p.en !== phrase.en)
             .sort(() => Math.random() - 0.5)
             .slice(0, 3)
@@ -171,7 +169,7 @@ export default function ChallengePanel({ onNavigate }: ChallengePanelProps) {
             请选择其他单元进行挑战
           </p>
           <button
-            onClick={() => onNavigate('overview')}
+            onClick={() => window.location.reload()}
             className="btn-primary w-full"
           >
             返回总览
@@ -219,7 +217,7 @@ export default function ChallengePanel({ onNavigate }: ChallengePanelProps) {
               重新挑战
             </button>
             <button
-              onClick={() => onNavigate('overview')}
+              onClick={() => window.location.reload()}
               className="btn-secondary w-full"
             >
               返回总览

@@ -1,15 +1,15 @@
 /** @type {import('tailwindcss').Config} */
-module.exports = {
+export default {
   content: [
-    './pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './components/**/*.{js,ts,jsx,tsx,mdx}',
     './app/**/*.{js,ts,jsx,tsx,mdx}',
+    './components/**/*.{js,ts,jsx,tsx,mdx}',
+    './pages/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
     extend: {
       colors: {
         brand: {
-          DEFAULT: '#10b981', // emerald-500
+          DEFAULT: '#10b981',
           50: '#ecfdf5',
           100: '#d1fae5',
           200: '#a7f3d0',
@@ -31,15 +31,8 @@ module.exports = {
       lineHeight: {
         'chinese': '1.6',
       },
-      screens: {
-        'xs': '475px',
-      },
-      spacing: {
-        '18': '4.5rem',
-        '88': '22rem',
-      },
       borderRadius: {
-        'card': '1rem', // 16px
+        'card': '1rem',
         'pill': '9999px',
       },
       boxShadow: {
@@ -58,4 +51,4 @@ module.exports = {
     },
   },
   plugins: [],
-}
+};

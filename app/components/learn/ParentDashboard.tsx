@@ -5,11 +5,9 @@ import { useLanguage } from '../../contexts/LanguageContext';
 import { getUserProgress } from '../../utils/storage';
 import { UserProgress } from '../../utils/storage';
 
-interface ParentDashboardProps {
-  onNavigate: (tab: string) => void;
-}
+interface ParentDashboardProps {}
 
-export default function ParentDashboard({ onNavigate }: ParentDashboardProps) {
+export default function ParentDashboard({}: ParentDashboardProps) {
   const { t } = useLanguage();
   const [progress, setProgress] = useState<UserProgress>(getUserProgress());
   const [selectedWeek, setSelectedWeek] = useState(0); // 0 = current week, 1 = last week, etc.
@@ -238,7 +236,7 @@ export default function ParentDashboard({ onNavigate }: ParentDashboardProps) {
         {/* Action Buttons */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <button
-            onClick={() => onNavigate('family_words')}
+            onClick={() => window.location.reload()}
             className="card-hover card p-6 text-center group"
           >
             <div className="text-4xl mb-3 group-hover:scale-110 transition-transform">📚</div>
@@ -264,7 +262,7 @@ export default function ParentDashboard({ onNavigate }: ParentDashboardProps) {
           </button>
 
           <button
-            onClick={() => onNavigate('overview')}
+            onClick={() => window.location.reload()}
             className="card-hover card p-6 text-center group"
           >
             <div className="text-4xl mb-3 group-hover:scale-110 transition-transform">📊</div>

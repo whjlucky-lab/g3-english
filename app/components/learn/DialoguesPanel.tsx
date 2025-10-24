@@ -4,20 +4,18 @@ import React, { useState } from 'react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { getSelectedUnit } from '../../utils/storage';
 import { units } from '../../data/units';
+import { type Dialogue } from '../../types';
 
 interface DialoguesPanelProps {
-  onNavigate: (tab: string) => void;
+  unitId: number;
+  dialogues: Dialogue[];
 }
 
-export default function DialoguesPanel({ onNavigate }: DialoguesPanelProps) {
+export default function DialoguesPanel({ unitId, dialogues }: DialoguesPanelProps) {
   const { t } = useLanguage();
-  const [currentUnit, setCurrentUnit] = useState(getSelectedUnit());
   const [selectedDialogue, setSelectedDialogue] = useState(0);
   const [currentLine, setCurrentLine] = useState(0);
   const [isRecording, setIsRecording] = useState(false);
-
-  const unit = units.find(u => u.id === currentUnit);
-  const dialogues = unit?.dialogues || [];
 
   const currentDialogue = dialogues[selectedDialogue];
 
@@ -41,7 +39,7 @@ export default function DialoguesPanel({ onNavigate }: DialoguesPanelProps) {
             请选择其他单元进行对话学习
           </p>
           <button
-            onClick={() => onNavigate('overview')}
+            onClick={() => window.location.reload()}
             className="btn-primary w-full"
           >
             返回总览

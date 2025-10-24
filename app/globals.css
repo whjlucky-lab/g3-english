@@ -49,11 +49,11 @@ body {
 
 /* 工具类组件样式 */
 .card {
-  @apply bg-white rounded-card shadow-card border-0;
+  @apply bg-white rounded-xl shadow-sm border-0;
 }
 
 .card-hover {
-  @apply transition-all duration-200 hover:shadow-card-hover;
+  @apply transition-all duration-200 hover:shadow-md;
 }
 
 .btn {
@@ -61,11 +61,11 @@ body {
 }
 
 .btn-primary {
-  @apply btn bg-brand-500 text-white hover:bg-brand-600 focus:ring-brand-500;
+  @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-emerald-500 text-white hover:bg-emerald-600 focus:ring-emerald-500;
 }
 
 .btn-secondary {
-  @apply btn bg-gray-100 text-gray-700 hover:bg-gray-200 focus:ring-gray-500;
+  @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 bg-gray-100 text-gray-700 hover:bg-gray-200 focus:ring-gray-500;
 }
 
 .badge {
@@ -73,11 +73,11 @@ body {
 }
 
 .badge-primary {
-  @apply badge bg-brand-100 text-brand-800;
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800;
 }
 
 .badge-gray {
-  @apply badge bg-gray-100 text-gray-800;
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800;
 }
 
 /* Tab 样式 */
@@ -86,15 +86,15 @@ body {
 }
 
 .tab {
-  @apply px-4 py-2 rounded-pill text-sm font-medium transition-all duration-200;
+  @apply px-4 py-2 rounded-full text-sm font-medium transition-all duration-200;
 }
 
 .tab-active {
-  @apply tab bg-brand-500 text-white;
+  @apply px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 bg-emerald-500 text-white;
 }
 
 .tab-inactive {
-  @apply tab bg-gray-100 text-gray-600 hover:bg-gray-200;
+  @apply px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 bg-gray-100 text-gray-600 hover:bg-gray-200;
 }
 
 /* 进度条样式 */
@@ -103,7 +103,7 @@ body {
 }
 
 .progress-bar {
-  @apply h-2 bg-brand-500 transition-all duration-300;
+  @apply h-2 bg-emerald-500 transition-all duration-300;
 }
 
 /* 章节标题 */

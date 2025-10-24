@@ -5,11 +5,9 @@ import { useLanguage } from '../../contexts/LanguageContext';
 import { getMistakes, clearMistakes, removeMistake } from '../../utils/storage';
 import { Mistake } from '../../types';
 
-interface MistakesPanelProps {
-  onNavigate: (tab: string) => void;
-}
+interface MistakesPanelProps {}
 
-export default function MistakesPanel({ onNavigate }: MistakesPanelProps) {
+export default function MistakesPanel({}: MistakesPanelProps) {
   const { t } = useLanguage();
   const [mistakes, setMistakes] = useState<Mistake[]>([]);
   const [isMistakesOnlyMode, setIsMistakesOnlyMode] = useState(false);
@@ -39,7 +37,7 @@ export default function MistakesPanel({ onNavigate }: MistakesPanelProps) {
   const handlePracticeMistakes = () => {
     setIsMistakesOnlyMode(true);
     // Navigate to appropriate practice mode based on mistake type
-    onNavigate('words');
+    // Navigate to words tab - handled by parent
   };
 
   const formatDate = (timestamp: string | number | undefined) => {
@@ -80,7 +78,7 @@ export default function MistakesPanel({ onNavigate }: MistakesPanelProps) {
             太棒了！你还没有错题，继续保持！
           </p>
           <button
-            onClick={() => onNavigate('overview')}
+            onClick={() => window.location.reload()}
             className="btn-primary w-full"
           >
             返回总览

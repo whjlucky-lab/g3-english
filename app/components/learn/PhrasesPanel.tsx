@@ -7,14 +7,15 @@ import { addMistake, addSRSItem, addCoins } from '../../utils/storage';
 import { getSelectedUnit } from '../../utils/storage';
 import { similarity, isAnswerCorrect, getSimilarityLevel } from '../../utils/levenshtein';
 import { units } from '../../data/units';
+import { type Phrase } from '../../types';
 
 interface PhrasesPanelProps {
-  onNavigate: (tab: string) => void;
+  unitId: number;
+  phrases: Phrase[];
 }
 
-export default function PhrasesPanel({ onNavigate }: PhrasesPanelProps) {
+export default function PhrasesPanel({ unitId, phrases }: PhrasesPanelProps) {
   const { t } = useLanguage();
-  const [currentUnit, setCurrentUnit] = useState(getSelectedUnit());
   const [isPlaying, setIsPlaying] = useState(false);
   const [practiceMode, setPracticeMode] = useState<'follow' | 'dictation' | 'fill_blank' | 'substitution'>('follow');
   const [currentPhraseIndex, setCurrentPhraseIndex] = useState(0);
@@ -22,9 +23,6 @@ export default function PhrasesPanel({ onNavigate }: PhrasesPanelProps) {
   const [showResult, setShowResult] = useState(false);
   const [score, setScore] = useState(0);
   const [sessionCompleted, setSessionCompleted] = useState(false);
-
-  const unit = units.find(u => u.id === currentUnit);
-  const phrases = unit?.phrases || [];
 
   const currentPhrase = phrases[currentPhraseIndex];
 
@@ -57,15 +55,15 @@ export default function PhrasesPanel({ onNavigate }: PhrasesPanelProps) {
         word: currentPhrase.en,
         answer: currentPhrase.en,
         userAnswer: userInput,
-        unitId: currentUnit,
+        unitId: unitId,
       });
     }
     
     addSRSItem({
-      id: `phrase-${currentUnit}-${currentPhrase.en}-${Date.now()}`,
+      id: `phrase-${unitId}-${currentPhrase.en}-${Date.now()}`,
       type: 'phrase',
       content: currentPhrase.en,
-      unitId: currentUnit,
+      unitId: unitId,
       box: 0,
     });
     
@@ -102,7 +100,7 @@ export default function PhrasesPanel({ onNavigate }: PhrasesPanelProps) {
             请选择其他单元进行短语学习
           </p>
           <button
-            onClick={() => onNavigate('overview')}
+            onClick={() => window.location.reload()}
             className="btn-primary w-full"
           >
             返回总览
@@ -136,7 +134,7 @@ export default function PhrasesPanel({ onNavigate }: PhrasesPanelProps) {
               重新练习
             </button>
             <button
-              onClick={() => onNavigate('overview')}
+              onClick={() => window.location.reload()}
               className="btn-secondary w-full"
             >
               返回总览

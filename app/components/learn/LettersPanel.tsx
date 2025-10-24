@@ -8,7 +8,8 @@ import { getSelectedUnit } from '../../utils/storage';
 import { units, letterCompanions } from '../../data/units';
 
 interface LettersPanelProps {
-  onNavigate: (tab: string) => void;
+  unitId: number;
+  letters: string[];
 }
 
 interface QuizQuestion {
@@ -17,9 +18,8 @@ interface QuizQuestion {
   correctAnswer: string;
 }
 
-export default function LettersPanel({ onNavigate }: LettersPanelProps) {
+export default function LettersPanel({ unitId, letters }: LettersPanelProps) {
   const { t } = useLanguage();
-  const [currentUnit, setCurrentUnit] = useState(getSelectedUnit());
   const [isPlaying, setIsPlaying] = useState(false);
   const [quizMode, setQuizMode] = useState(false);
   const [quizQuestions, setQuizQuestions] = useState<QuizQuestion[]>([]);
@@ -29,11 +29,8 @@ export default function LettersPanel({ onNavigate }: LettersPanelProps) {
   const [score, setScore] = useState(0);
   const [quizCompleted, setQuizCompleted] = useState(false);
 
-  const unit = units.find(u => u.id === currentUnit);
-  const letters = unit?.letters || [];
-
   // Check if current unit has letters
-  const hasLetters = currentUnit === 0;
+  const hasLetters = letters.length > 0;
 
   useEffect(() => {
     if (hasLetters && quizMode) {
@@ -124,7 +121,7 @@ export default function LettersPanel({ onNavigate }: LettersPanelProps) {
         letter: question.letter,
         answer: question.correctAnswer,
         userAnswer: selectedAnswer,
-        unitId: currentUnit,
+        unitId: unitId,
       });
     }
     
@@ -164,10 +161,10 @@ export default function LettersPanel({ onNavigate }: LettersPanelProps) {
             当前单元没有字母练习内容
           </p>
           <button
-            onClick={() => onNavigate('overview')}
+            onClick={() => window.location.reload()}
             className="btn-primary w-full"
           >
-            返回总览
+            刷新页面
           </button>
         </div>
       </div>
@@ -347,31 +344,6 @@ export default function LettersPanel({ onNavigate }: LettersPanelProps) {
           ))}
         </div>
 
-        {/* Phonics Rules (if available) */}
-        {unit?.phonics && unit.phonics.length > 0 && (
-          <div className="card p-6">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white chinese-text mb-4">
-              自然拼读规则
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {unit.phonics.map((rule) => (
-                <div key={rule.id} className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
-                  <div className="text-center">
-                    <div className="text-2xl font-bold text-primary-600 mb-2">
-                      {rule.pattern}
-                    </div>
-                    <div className="text-sm text-gray-600 dark:text-gray-400 mb-2">
-                      发音: {rule.sound}
-                    </div>
-                    <div className="text-xs text-gray-500 dark:text-gray-500">
-                      例词: {rule.examples.join(', ')}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );

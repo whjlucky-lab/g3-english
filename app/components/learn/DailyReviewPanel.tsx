@@ -5,11 +5,9 @@ import { useLanguage } from '../../contexts/LanguageContext';
 import { getDueTodayItems, updateSRSItem, addCoins, addStudyTime } from '../../utils/storage';
 import { SRSItem } from '../../utils/storage';
 
-interface DailyReviewPanelProps {
-  onNavigate: (tab: string) => void;
-}
+interface DailyReviewPanelProps {}
 
-export default function DailyReviewPanel({ onNavigate }: DailyReviewPanelProps) {
+export default function DailyReviewPanel({}: DailyReviewPanelProps) {
   const { t } = useLanguage();
   const [dueItems, setDueItems] = useState<SRSItem[]>([]);
   const [currentItemIndex, setCurrentItemIndex] = useState(0);
@@ -96,7 +94,7 @@ export default function DailyReviewPanel({ onNavigate }: DailyReviewPanelProps) 
             今天没有需要复习的内容，继续保持学习节奏！
           </p>
           <button
-            onClick={() => onNavigate('overview')}
+            onClick={() => window.location.reload()}
             className="btn-primary w-full"
           >
             返回总览
@@ -130,7 +128,7 @@ export default function DailyReviewPanel({ onNavigate }: DailyReviewPanelProps) 
               重新复习
             </button>
             <button
-              onClick={() => onNavigate('overview')}
+              onClick={() => window.location.reload()}
               className="btn-secondary w-full"
             >
               返回总览
